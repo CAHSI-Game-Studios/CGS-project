@@ -20,7 +20,7 @@ class_name DialogueSystem
 ## progresses based on [member Dialogue.dialogue_type]. [br]
 ## [br]
 ## Supported dialogue types: [br]
-## - [constant Dialogue.TYPE.LINEAR]: progresses to [member Dialogue.nextDialogue]. [br]
+## - [constant Dialogue.TYPE.LINEAR]: progresses to [member Dialogue.next_dialogue] or closes if none is set. [br]
 ## - [constant Dialogue.TYPE.CHOICE]: displays buttons from [member Dialogue.responses]. [br]
 ## - [constant Dialogue.TYPE.ENDING]: closes the dialogue system. [br]
 ## [br]
@@ -81,8 +81,8 @@ func _ready() -> void:
 ##[br]
 ## Calls [method clear_system], hides the [DialogueSystem], and disables
 ## frame processing.[br]
-## [br] 
-## After this method completes: [br] 
+## [br]
+## After this method completes: [br]
 ## - [member current_dialogue] is [code]null[/code].[br]
 ## - Dialogue progression is disabled.[br]
 ## - Existing choice buttons have been removed.[br]
@@ -181,14 +181,14 @@ func set_current_dialogue(newDialogue : Dialogue) -> bool:
 				newButton.selected.connect(set_current_dialogue)
 
 				choice_button_container.add_child(newButton)
-			return true
+		return true
 	else:
 		push_error("Invalid (null) new dialogue being set.")
 	return false
 
 
 ## Updates the text-reveal effect for the active dialogue. [br]
-## 
+##
 ## [param delta] is the elapsed time in seconds since the previous frame.
 ##
 ## Text is revealed by increasing [member RichTextLabel.visible_ratio]
@@ -222,11 +222,11 @@ func _process(delta : float) -> void:
 ## click performs an action based on the current dialogue type: [br]
 ## [br]
 ## [b]Linear[/b] [br]
-## Advances to [member Dialogue.nextDialogue]. [br]
+## Advances to [member Dialogue.next_dialogue] or closes if none is set. [br]
 ##[br]
 ## [b]Ending[/b] [br]
 ## Closes the dialogue system. [br]
-##[br] 
+##[br]
 ## [b]Choice[/b][br]
 ## Immediately reveals all remaining dialogue text. Progression then occurs
 ## through the dynamically generated [ChoiceButton] nodes rather than through
@@ -242,9 +242,10 @@ func _on_dialogue_box_gui_input(event : InputEvent) -> void:
 		):
 			match current_dialogue.dialogue_type:
 				Dialogue.TYPE.LINEAR:
-					set_current_dialogue(
-						current_dialogue.next_dialogue
-					)
+					if current_dialogue.next_dialogue:
+						set_current_dialogue(current_dialogue.next_dialogue)
+					else:
+						close_system()
 
 				Dialogue.TYPE.ENDING:
 					close_system()

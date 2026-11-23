@@ -6,7 +6,7 @@ class_name Dialogue
 ## Determines how the [DialogueSystem] will interact with this [Dialogue]
 enum TYPE {
 	LINEAR,
-	CHOICE, 
+	CHOICE,
 	ENDING
 }
 
@@ -29,7 +29,7 @@ enum TYPE {
 ## Controls the time (in seconds) the entirety of the dialogue takes to display.
 @export_range(1.0, 10.0, 1.0) var text_duration : float = 1.0
 
-## Determines when the player is allowed to skip the dialogue. 0.0 means the player 
+## Determines when the player is allowed to skip the dialogue. 0.0 means the player
 ## may instantly skip the dialogue, 1.0 means the entire dialogue must play out before skipping.
 @export_range(0.0,1.0, 0.05) var allow_skip_at : float = 1.0
 

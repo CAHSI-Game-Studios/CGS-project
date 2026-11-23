@@ -15,8 +15,8 @@ extends Node
 ## It has no knowledge of the Hub or game coordinator.
 
 
-## Emitted when the game wants to close.
-signal exit_requested
+## Emitted when the game wants to close, with optional exit data.
+signal exit_requested(exit_data: Variant)
 
 # -= VIRTUAL METHODS =- 
 # Each game MUST define each of these four methods.
@@ -25,11 +25,9 @@ signal exit_requested
 ## Called every physics frame. _delta is the seconds between each frame. 
 @abstract func _physics_process(_delta: float) -> void
 ## Called by the external system to start the game.
-func enter( _enterData : Variant = null) -> void:
-	pass
+@abstract func enter( _enterData : Variant = null) -> void
 ## Called by the external system before unloading. Each game is responsible for defining their exit function.
-func exit() -> void:
-	pass
+@abstract func exit() -> void
 
 ## Called by the game when it wants to close.
 func request_exit(_exitData : Variant = null) -> void:
