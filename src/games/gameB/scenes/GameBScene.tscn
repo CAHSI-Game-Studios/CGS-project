@@ -1,3 +1,14 @@
 [gd_scene format=3 uid="uid://d2f3e7uy7gh8t"]
 
+[ext_resource type="Script" uid="uid://c8kuojmhcsipm" path="res://games/gameB/scripts/game_b_scene.gd" id="1_gcj08"]
+[ext_resource type="PackedScene" uid="uid://fccett110nfo" path="res://games/gameB/scenes/game_bplayer.tscn" id="3_svbff"]
+
 [node name="GameBScene" type="Node2D" unique_id=250904828]
+script = ExtResource("1_gcj08")
+
+[node name="WaitTime" type="Timer" parent="." unique_id=1233303639]
+
+[node name="GameBplayer" parent="." unique_id=1405707498 instance=ExtResource("3_svbff")]
+position = Vector2(206, 960)
+
+[connection signal="lane_pressed" from="GameBplayer" to="." method="_on_game_bplayer_lane_pressed"]
