@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://bqwwxohqe6up2"]
+[gd_scene format=3 uid="uid://dq5qe7x4xn88x"]
 
-[ext_resource type="Script" uid="uid://tsjdgjm6fuwa" path="res://core/scripts/Hubplayer.gd" id="1_a7wfp"]
+[ext_resource type="Script" uid="uid://cbyknvhdnaj6m" path="res://core/scripts/Hubplayer.gd" id="1_a7wfp"]
 [ext_resource type="Texture2D" uid="uid://cupqghahd3cll" path="res://core/assets/BernieSmith_front_Left-Sheet.png" id="2_7x6ql"]
 [ext_resource type="Texture2D" uid="uid://ctywhpascgb7" path="res://core/assets/BernieSmith_Walking_Down-Sheet.png" id="3_xa1ir"]
 [ext_resource type="Texture2D" uid="uid://ijsirn7k5wc5" path="res://core/assets/BernieSmith_Walking_Left-Sheet.png" id="4_w38c4"]
@@ -200,7 +200,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"move_down",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -229,7 +229,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"move_left",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -258,7 +258,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"move_right",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -287,10 +287,10 @@ animations = [{
 }],
 "loop": 1,
 "name": &"move_up",
-"speed": 5.0
+"speed": 10.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=1423827142]
+[node name="hubPlayer" type="CharacterBody2D" unique_id=1423827142]
 scale = Vector2(20, 20)
 script = ExtResource("1_a7wfp")
 
@@ -301,3 +301,4 @@ shape = SubResource("RectangleShape2D_bhunq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=381868733]
 sprite_frames = SubResource("SpriteFrames_ejaxc")
+animation = &"move_left"
