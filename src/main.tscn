@@ -14,11 +14,11 @@
 [node name="Main" type="Node" unique_id=1309261153]
 script = ExtResource("1_ig7tw")
 
+[node name="HubScene" parent="." unique_id=1414628123 instance=ExtResource("9_hub")]
+
 [node name="GameManager" type="Node" parent="." unique_id=1170578248]
 script = ExtResource("2_0xm2m")
 metadata/_custom_type_script = "uid://cdqvafbrt8ave"
-
-[node name="HubScene" parent="." unique_id=1414628123 instance=ExtResource("9_hub")]
 
 [node name="DialogueSystem" parent="." unique_id=1237704265 instance=ExtResource("6_7mycd")]
 visible = false

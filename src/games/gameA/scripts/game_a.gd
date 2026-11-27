@@ -62,6 +62,7 @@ func enter(_enterData: Variant = null) -> void:
 	if _finished:
 		return
 	_resume_gameplay()
+	$Player/Camera2D.make_current()
 	play_dialogue(opening_dialogue)
 
 
