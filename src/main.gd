@@ -30,6 +30,8 @@ func _on_game_started(_enter_data: Variant) -> void:
 	print("started")
 	hub.process_mode = Node.PROCESS_MODE_DISABLED
 	hub.hide()
+	for layer in hub.find_children("*", "TileMapLayer", true, false):
+		layer.set_deferred("collision_enabled", false)
 
 
 func _on_game_exited(_exit_data: Variant) -> void:
@@ -37,6 +39,8 @@ func _on_game_exited(_exit_data: Variant) -> void:
 
 	hub.process_mode = Node.PROCESS_MODE_INHERIT
 	hub.show()
+	for layer in hub.find_children("*", "TileMapLayer", true, false):
+		layer.set_deferred("collision_enabled", true)
 
 
 func _unhandled_input(event: InputEvent) -> void:

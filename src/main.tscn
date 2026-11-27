@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://pxo52x3jat8o" path="res://core/dialogue_system/dialogue.gd" id="7_5vw27"]
 [ext_resource type="Resource" uid="uid://dgcryps0x2tcp" path="res://core/dialogue_system/example_dialogues/0.tres" id="8_kek77"]
 [ext_resource type="PackedScene" uid="uid://csus1ct8yjo7b" path="res://core/scenes/HubScene.tscn" id="9_hub"]
-[ext_resource type="PackedScene" uid="uid://4d7esgljfl3w" path="res://games/gameA/scenes/GameAScene.tscn" id="10_game_a"]
+[ext_resource type="PackedScene" uid="uid://cjikp6rypqpvi" path="res://games/gameA/scenes/GameAScene.tscn" id="10_game_a"]
 
 [node name="Main" type="Node" unique_id=1309261153]
 script = ExtResource("1_ig7tw")
