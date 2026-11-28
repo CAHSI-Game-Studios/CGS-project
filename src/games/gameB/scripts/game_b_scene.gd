@@ -4,7 +4,7 @@ extends ArcadeGame
 #they increase your score when you press their respective key at the right time
 const CUTSCENE_SCENE = preload("res://games/gameB/scenes/BameBIntro.tscn")
 @onready var note = preload("res://games/gameB/scenes/Note.tscn")
-
+@onready var camera: Camera2D = $Camera2D
 
 @onready var gameplay_scene = preload("res://games/gameB/scenes/CollisionDemo.tscn")
 @onready var difficulty_select_scene = preload("res://games/gameB/scenes/Difficulty_Select.tscn")
@@ -40,7 +40,7 @@ var current_scene
 ## Called when the game is added to the scene tree. Note that _ready is called BEFORE enter.
 func _ready() -> void:
 	music_player.finished.connect(music_player.play)
-	enter()
+	#enter()
 
 func play_music() -> void:
 	if music_player.playing and music_player.stream == music:
@@ -66,6 +66,7 @@ func _physics_process(_delta: float) -> void:
 	pass
 ## Called by the external system to start the game.
 func enter(_enterData: Variant = null) -> void:
+	camera.make_current()
 	play_music()
 	current_scene = CUTSCENE_SCENE.instantiate()
 	current_scene.cutscene_finished.connect(_on_cutscene_finished)
@@ -73,8 +74,8 @@ func enter(_enterData: Variant = null) -> void:
 ## Called by the external system before unloading. Each game is responsible for defining their exit function.
 func exit() -> void:
 	music_player.stop()
-	if remaining_rounds<=0:
-		Global.currency += 1
+	#if remaining_rounds<=0:
+		#Global.currency += 1
 	request_exit()
 	
 	

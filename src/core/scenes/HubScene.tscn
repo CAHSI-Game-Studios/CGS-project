@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://cqvpqcfanf46j" path="res://core/assets/Environment Doppio.png" id="8_ivi1b"]
 [ext_resource type="PackedScene" uid="uid://dq5qe7x4xn88x" path="res://core/scenes/HubPlayerScene.tscn" id="9_8cmga"]
 [ext_resource type="Script" uid="uid://cnfikk2s3mwcl" path="res://core/scripts/portals.gd" id="10_atufe"]
+[ext_resource type="Texture2D" uid="uid://di0wegekvy7u3" path="res://core/assets/Doppio Interactables.png" id="12_kcmba"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ivi1b"]
 texture = ExtResource("7_hgplc")
@@ -602,12 +603,21 @@ tile_size = Vector2i(64, 32)
 physics_layer_0/collision_layer = 4
 sources/0 = SubResource("TileSetAtlasSource_51rwb")
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ejaxc"]
-radius = 90.22
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_atufe"]
+radius = 30.0
+height = 97.84003
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ejaxc"]
 atlas = ExtResource("8_ivi1b")
 region = Rect2(0, 23.75, 65, 104.25)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tu6no"]
+radius = 25.0
+height = 134.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tdd5b"]
+atlas = ExtResource("12_kcmba")
+region = Rect2(65.168564, 0, 96.831436, 136)
 
 [node name="HubScene" type="Node2D" unique_id=200793545]
 
@@ -662,10 +672,25 @@ script = ExtResource("10_atufe")
 game_path = "res://games/gameA/scenes/GameAScene.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PortalGameA" unique_id=1898350222]
-shape = SubResource("CircleShape2D_ejaxc")
+position = Vector2(-2, -1.92)
+shape = SubResource("CapsuleShape2D_atufe")
 
 [node name="Sprite2D" type="Sprite2D" parent="PortalGameA" unique_id=297639067]
 modulate = Color(1, 0.24313726, 0, 1)
 texture = SubResource("AtlasTexture_ejaxc")
+
+[node name="PortalGameB" type="Area2D" parent="." unique_id=1394901850]
+position = Vector2(193.63, 0)
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("10_atufe")
+game_path = "res://games/gameB/scenes/GameBScene.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PortalGameB" unique_id=149812572]
+position = Vector2(-14.630005, 0)
+shape = SubResource("CapsuleShape2D_tu6no")
+
+[node name="Sprite2D" type="Sprite2D" parent="PortalGameB" unique_id=472803753]
+texture = SubResource("AtlasTexture_tdd5b")
 
 [connection signal="body_entered" from="PortalGameA" to="PortalGameA" method="_on_body_entered"]

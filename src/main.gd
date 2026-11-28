@@ -5,11 +5,13 @@ class_name Main
 
 @onready var hub: Node2D = $HubScene
 @onready var game_manager: GameManager = $GameManager
-@onready var play_game_a: PortalItem = $HubScene/PortalGameA
+#@onready var play_game_a: PortalItem = $HubScene/PortalGameA
 
 
 func _ready() -> void:
-	play_game_a.portal_entered.connect(_on_portal_entered)
+	for node in hub.find_children("*", "Area2D", true, false):
+		if node is PortalItem:
+			node.portal_entered.connect(_on_portal_entered)
 	game_manager.game_started.connect(_on_game_started)
 	game_manager.game_exited.connect(_on_game_exited)
 
