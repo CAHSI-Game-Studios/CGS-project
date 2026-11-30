@@ -1,6 +1,6 @@
 extends Node2D
 
-
+@onready var note_sprite: Sprite2D = $NoteArea/NoteSprite
 #determines how fast it will move
 var velocity = 0
 var type = "s,d,j,k"
@@ -17,5 +17,10 @@ func _process(delta: float) -> void:
 	position.x += velocity*delta
 
 
-
+func set_note_data(new_lane_index: int, _new_key_letter: String, new_velocity: float) -> void:
+	velocity = new_velocity
+	if note_sprite and new_lane_index >= 0:
+		var total_frames := note_sprite.hframes * note_sprite.vframes
+		if total_frames > 0:
+			note_sprite.frame = new_lane_index % total_frames
 	
