@@ -173,21 +173,19 @@ func player_choose_exit():
 	
 func start_gameplay(selected_bpm: float) -> void:
 
-	current_scene.difficulty = current_difficulty
-	current_scene.queue_free()
+	current_scene.queue_free()  
 
 	current_scene = gameplay_scene.instantiate()
 
+	current_scene.difficulty = current_difficulty
 	current_scene.bpm = selected_bpm
 	current_scene.note_speed = note_speed
 	current_scene.frequency = note_frequency
 
-
-	current_scene.connect("gameB_win",win_game)
-	current_scene.connect("gameB_loss",lose_game)
+	current_scene.connect("gameB_win", win_game)
+	current_scene.connect("gameB_loss", lose_game)
 
 	add_child(current_scene)
-
 
 	current_scene.enemy_zone_entered.connect(enemy._on_hit_zone_area_entered)
 	enemy.reset()

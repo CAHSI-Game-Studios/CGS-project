@@ -8,6 +8,8 @@
 size = Vector2(50, 50)
 
 [node name="Note" type="Node2D" unique_id=1982299990]
+position = Vector2(-1, 0)
+scale = Vector2(2, 2)
 script = ExtResource("1_qyxr6")
 metadata/_edit_group_ = true
 
