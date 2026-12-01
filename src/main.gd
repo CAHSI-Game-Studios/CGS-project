@@ -30,10 +30,11 @@ func _on_portal_entered(game_path: String) -> void:
 
 func _on_game_started(_enter_data: Variant) -> void:
 	print("started")
-	hub.process_mode = Node.PROCESS_MODE_DISABLED
-	hub.hide()
 	for layer in hub.find_children("*", "TileMapLayer", true, false):
 		layer.set_deferred("collision_enabled", false)
+	hub.process_mode = Node.PROCESS_MODE_DISABLED
+	hub.hide()
+
 
 
 func _on_game_exited(_exit_data: Variant) -> void:

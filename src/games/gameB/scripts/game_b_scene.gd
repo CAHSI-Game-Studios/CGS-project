@@ -76,13 +76,14 @@ func exit() -> void:
 	music_player.stop()
 	#if remaining_rounds<=0:
 		#Global.currency += 1
-	request_exit()
+	#exit_requested.emit(0)
+	#request_exit()
 	
 	
 
-## Called by the game when it wants to close.
-func request_exit(_exitData : Variant = null) -> void:
-	exit_requested.emit(_exitData)
+### Called by the game when it wants to close.
+#func request_exit(_exitData : Variant = null) -> void:
+	#exit_requested.emit(0)
 
 #Game currently runs for 10 seconds before ending
 
@@ -165,7 +166,7 @@ func change_to_end_scene(state):
 	add_child(current_scene)
 	
 func player_choose_exit():
-	exit()
+	request_exit()
 	
 func start_gameplay(selected_bpm: float) -> void:
 
