@@ -164,7 +164,6 @@ func _on_game_timer_timeout() -> void:
 func _on_note_timer_timeout() -> void:
 	if $GameTimer.time_left <= 0.0 or lanes.is_empty():
 		return
-	var max_lane := mini(lanes.size() - 1, LANE_KEYS.size() - 1)
 	var count := 1
 	match difficulty:
 		1:
@@ -172,11 +171,11 @@ func _on_note_timer_timeout() -> void:
 		2:
 			count = 2 if randf() < 0.55 else 1
 	var pool: Array[int] = []
-	for i in range(max_lane + 1):
+	for i in range(lanes.size()):
 		pool.append(i)
 	pool.shuffle()
 	for i in range(mini(count, pool.size())):
-		_spawn_note_for_lane(pool[i])
+		_spawn_note_for_lane(pool[i], randi() % LANE_KEYS.size())
 			
 
 func _on_note_despawn() -> void:
@@ -258,17 +257,17 @@ func on_player_lane_pressed(lane_index: int) -> void:
 				note_collided.emit(note_lane)
 				return
 
-func _spawn_note_for_lane(lane_index: int) -> void:
+func _spawn_note_for_lane(lane_index: int, key_index: int) -> void:
 	if lane_index < 0 or lane_index >= lanes.size():
 		return
 	var notei = note.instantiate()
 	notei.global_position = lanes[lane_index]["spawn"]
 	if notei.has_method("set_note_data"):
-		notei.set_note_data(lane_index, LANE_KEYS[lane_index % LANE_KEYS.size()], note_speed)
+		notei.set_note_data(key_index, LANE_KEYS[key_index], note_speed)
 	else:
 		notei.velocity = note_speed
 	notei.get_node("NoteArea").collision_layer = NOTE_LAYER
 	notei.get_node("NoteArea").collision_mask = TARGET_LAYER | HIT_LAYER
 	add_child(notei)
 	notei.add_to_group("Notes")
-	notes.append([notei.get_node("NoteArea"), lane_index])
+	notes.append([notei.get_node("NoteArea"), key_index])
