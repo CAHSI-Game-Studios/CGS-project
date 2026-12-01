@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d188rm5b2jelw" path="res://games/gameB/scripts/note.gd" id="1_qyxr6"]
 [ext_resource type="Script" uid="uid://ym8j8x30d01g" path="res://games/gameB/scripts/note_area.gd" id="2_lkp32"]
-[ext_resource type="Texture2D" uid="uid://dlw47ay0prw2l" path="res://games/gameB/assets/playerNotes.png" id="3_88m8d"]
+[ext_resource type="Texture2D" uid="uid://dpx8t7xj4ul5u" path="res://games/gameB/assets/note.jpg" id="3_88m8d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6ogo3"]
 size = Vector2(50, 50)
@@ -19,11 +19,8 @@ script = ExtResource("2_lkp32")
 [node name="NoteSprite" type="Sprite2D" parent="NoteArea" unique_id=1112569617]
 modulate = Color(1, 1, 0, 1)
 position = Vector2(6.0687227, 4.458766)
-scale = Vector2(0.2542952, 0.21617287)
+scale = Vector2(0.05, 0.042)
 texture = ExtResource("3_88m8d")
-hframes = 2
-vframes = 2
-frame = 2
 
 [node name="NoteCollision" type="CollisionShape2D" parent="NoteArea" unique_id=2083671775]
 shape = SubResource("RectangleShape2D_6ogo3")
