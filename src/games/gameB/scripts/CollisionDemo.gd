@@ -9,7 +9,9 @@ signal gameB_loss
 
 @export var bpm: float = 90.0
 @export var action: StringName = &"ui_accept"
+@export var difficulty: int = 1 # 0 = EASY, 1 = MEDIUM, 2 = HARD
 
+const LANE_KEYS: Array[String] = ["S", "D", "J", "K"]
 const NOTE_RADIUS := 11.0
 const NOTE_TEXTURE := preload("res://games/gameB/assets/note.jpg")
 const NOTE_LAYER := 1
@@ -70,8 +72,7 @@ func _ready() -> void:
 	_update_score_display()
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed(action):
-		_consume_note()
+	pass
 	
 		
 				
@@ -161,11 +162,23 @@ func _on_game_timer_timeout() -> void:
 
 
 func _on_note_timer_timeout() -> void:
-	if $GameTimer.time_left > 0.0:
-		if randi_range(1,2) == 1:
-			_spawn_note(0)
-			_spawn_note(1)
+	if $GameTimer.time_left <= 0.0 or lanes.is_empty():
+		return
+	var max_lane := mini(lanes.size() - 1, LANE_KEYS.size() - 1)
+	var count := 1
+	match difficulty:
+		1:
+			count = 2 if randf() < 0.30 else 1
+		2:
+			count = 2 if randf() < 0.55 else 1
+	var pool: Array[int] = []
+	for i in range(max_lane + 1):
+		pool.append(i)
+	pool.shuffle()
+	for i in range(mini(count, pool.size())):
+		_spawn_note_for_lane(pool[i])
 			
+
 func _on_note_despawn() -> void:
 	if $GameTimer.time_left > 0.0:
 		return
@@ -200,3 +213,62 @@ func _on_target2_area_entered(area: Area2D) -> void:
 
 func _on_enemy_hit_zone_area_entered(area: Area2D) -> void:
 	enemy_zone_entered.emit(area)
+
+func on_player_lane_pressed(lane_index: int) -> void:
+	if lane_index < 0 or lane_index >= LANE_KEYS.size():
+		return
+
+	overlapping_notes = overlapping_notes.filter(func(a): return is_instance_valid(a))
+
+	for area in overlapping_notes:
+		for i in range(notes.size()):
+			if notes[i][0] == area:
+				var note_lane: int = notes[i][1]
+				if note_lane != lane_index:
+					break
+				_judge_hit(area)
+				notes.remove_at(i)
+				overlapping_notes.erase(area)
+				var note_root: Node = area.get_parent()
+				if is_instance_valid(note_root) and note_root.has_method("kill"):
+					note_root.kill()
+				elif is_instance_valid(area) and area.has_method("kill"):
+					area.kill()
+				_on_note_despawn()
+				note_collided.emit(note_lane)
+				return
+
+	overlapping_notes = overlapping_notes.filter(func(a): return is_instance_valid(a))
+
+	for area in overlapping_notes:
+		for i in range(notes.size()):
+			if notes[i][0] == area:
+				var note_lane: int = notes[i][1]
+				if note_lane != lane_index:
+					break
+				_judge_hit(area)
+				notes.remove_at(i)
+				overlapping_notes.erase(area)
+				var note_root: Node = area.get_parent()
+				if is_instance_valid(note_root) and note_root.has_method("kill"):
+					note_root.kill()
+				elif is_instance_valid(area) and area.has_method("kill"):
+					area.kill()
+				_on_note_despawn()
+				note_collided.emit(note_lane)
+				return
+
+func _spawn_note_for_lane(lane_index: int) -> void:
+	if lane_index < 0 or lane_index >= lanes.size():
+		return
+	var notei = note.instantiate()
+	notei.global_position = lanes[lane_index]["spawn"]
+	if notei.has_method("set_note_data"):
+		notei.set_note_data(lane_index, LANE_KEYS[lane_index % LANE_KEYS.size()], note_speed)
+	else:
+		notei.velocity = note_speed
+	notei.get_node("NoteArea").collision_layer = NOTE_LAYER
+	notei.get_node("NoteArea").collision_mask = TARGET_LAYER | HIT_LAYER
+	add_child(notei)
+	notei.add_to_group("Notes")
+	notes.append([notei.get_node("NoteArea"), lane_index])

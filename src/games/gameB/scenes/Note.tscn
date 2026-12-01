@@ -8,6 +8,8 @@
 size = Vector2(50, 50)
 
 [node name="Note" type="Node2D" unique_id=1982299990]
+position = Vector2(-1, 0)
+scale = Vector2(2, 2)
 script = ExtResource("1_qyxr6")
 metadata/_edit_group_ = true
 
@@ -16,7 +18,8 @@ script = ExtResource("2_lkp32")
 
 [node name="NoteSprite" type="Sprite2D" parent="NoteArea" unique_id=1112569617]
 modulate = Color(1, 1, 0, 1)
-scale = Vector2(0.038744587, 0.04155844)
+position = Vector2(6.0687227, 4.458766)
+scale = Vector2(0.05, 0.042)
 texture = ExtResource("3_88m8d")
 
 [node name="NoteCollision" type="CollisionShape2D" parent="NoteArea" unique_id=2083671775]

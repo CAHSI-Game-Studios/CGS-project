@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c6ub2s4yw2xww"]
 
 [ext_resource type="Script" uid="uid://dbjjs2tfo352o" path="res://games/gameB/scripts/CollisionDemo.gd" id="1_d3516"]
-[ext_resource type="Texture2D" uid="uid://dkohbonlqatnq" path="res://games/gameB/assets/background_Concept.png" id="2_h4u7c"]
+[ext_resource type="Texture2D" uid="uid://wgjqarjaldp0" path="res://games/gameB/assets/background_Concept.png" id="2_h4u7c"]
 [ext_resource type="PackedScene" uid="uid://b0ghowbdn5mrx" path="res://core/scenes/pause_menu.tscn" id="3_h4u7c"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_target"]
