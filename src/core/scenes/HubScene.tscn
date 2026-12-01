@@ -7,8 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://b75la4w6isjhm" path="res://core/assets/Neutral hub tiles.png" id="3_hgplc"]
 [ext_resource type="Texture2D" uid="uid://dav4w6otwfmqj" path="res://core/assets/Doppio World alt tiles.png" id="5_ivi1b"]
 [ext_resource type="Texture2D" uid="uid://c5t465hwndbkb" path="res://core/assets/Rocky hub bottom tiles.png" id="7_hgplc"]
-[ext_resource type="Texture2D" uid="uid://cqvpqcfanf46j" path="res://core/assets/Environment Doppio.png" id="8_ivi1b"]
 [ext_resource type="PackedScene" uid="uid://dq5qe7x4xn88x" path="res://core/scenes/HubPlayerScene.tscn" id="9_8cmga"]
+[ext_resource type="Texture2D" uid="uid://cn6jko7qt1dfl" path="res://core/assets/hub_Castle_Portal.png" id="9_atufe"]
+[ext_resource type="Texture2D" uid="uid://ldmdq28qut04" path="res://core/assets/hub_circus_portal.png" id="10_ii4t6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ivi1b"]
 texture = ExtResource("7_hgplc")
@@ -520,86 +521,27 @@ sources/5 = SubResource("TileSetAtlasSource_kcmba")
 sources/6 = SubResource("TileSetAtlasSource_2cvqk")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_51rwb"]
-texture = ExtResource("8_ivi1b")
-texture_region_size = Vector2i(64, 128)
+texture = ExtResource("9_atufe")
+texture_region_size = Vector2i(264, 278)
 0:0/0 = 0
-0:0/0/texture_origin = Vector2i(0, 47)
-0:0/0/y_sort_origin = -9
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -16, 19.97113, 6.014435, 0, 16, -21.574978, 5.2125115)
-1:1/0 = 0
-1:2/0 = 0
-2:3/0 = 0
-3:3/0 = 0
-4:4/0 = 0
-4:5/0 = 0
-5:6/0 = 0
-6:7/0 = 0
-7:7/0 = 0
-0:1/0 = 0
-0:1/0/texture_origin = Vector2i(0, 16)
-0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -16, 32, 0, 0, 16, -32, 0)
-1:0/0 = 0
-1:0/0/texture_origin = Vector2i(0, -16)
-1:0/0/y_sort_origin = -9
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -16, 27.188488, -2.4057555, -1.3879547, 12.4916, -26.941742, -2.529129)
-2:0/0 = 0
-3:0/0 = 0
-0:2/0 = 0
-0:3/0 = 0
-0:4/0 = 0
-0:5/0 = 0
-1:3/0 = 0
-2:2/0 = 0
-3:1/0 = 0
-4:1/0 = 0
-5:0/0 = 0
-3:2/0 = 0
-1:4/0 = 0
-0:6/0 = 0
-1:5/0 = 0
-2:4/0 = 0
-4:2/0 = 0
-5:1/0 = 0
-6:0/0 = 0
-7:0/0 = 0
-6:1/0 = 0
-0:7/0 = 0
-1:6/0 = 0
-3:4/0 = 0
-4:3/0 = 0
-5:2/0 = 0
-6:2/0 = 0
-7:1/0 = 0
-7:2/0 = 0
-6:3/0 = 0
-5:4/0 = 0
-3:5/0 = 0
-2:6/0 = 0
-1:7/0 = 0
-3:6/0 = 0
-6:4/0 = 0
-7:3/0 = 0
-2:7/0 = 0
-4:6/0 = 0
-5:5/0 = 0
-6:5/0 = 0
-7:4/0 = 0
-7:5/0 = 0
-6:6/0 = 0
-7:6/0 = 0
-5:7/0 = 0
-4:7/0 = 0
-3:7/0 = 0
-4:0/0 = 0
-2:1/0 = 0
-2:5/0 = 0
-5:3/0 = 0
+0:0/0/texture_origin = Vector2i(0, 70)
+0:0/0/y_sort_origin = -31
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(3.3880005, 57.596, 123.70618, -4.3668256, 0, -69.5, -132, 0)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_srjks"]
+texture = ExtResource("10_ii4t6")
+texture_region_size = Vector2i(264, 278)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 70)
+0:0/0/y_sort_origin = -79
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-121.48401, -29.524002, -109.68366, -11.749889, -85.66801, -1.4520035, -80.828, 9.196007, -44.044006, 22.747993, -32.428, 39.204002, -13.068001, 43.075996, 12.099991, 50.82, 35.48438, 50.816936, 55.660004, 52.756004, 72.116, 48.883995, 87.604004, 41.140007, 110.836, 21.780006, 132, 0, 132.90251, -76.31178, 69.452286, -107.17946, 9.431793, -120.89843, -33.439987, -122.613304, -67.73741, -124.32818, -96.89023, -120.89843, -126.04304, -107.17946, -131.18765, -79.741516, -129.71204, -45.496002)
 
 [sub_resource type="TileSet" id="TileSet_yf5fn"]
 tile_shape = 1
-tile_size = Vector2i(64, 32)
+tile_size = Vector2i(264, 139)
 physics_layer_0/collision_layer = 4
-sources/0 = SubResource("TileSetAtlasSource_51rwb")
+sources/1 = SubResource("TileSetAtlasSource_51rwb")
+sources/2 = SubResource("TileSetAtlasSource_srjks")
 
 [node name="HubScene" type="Node2D" unique_id=200793545]
 
@@ -640,6 +582,11 @@ zoom = Vector2(2.54, 2.54)
 [node name="EnvironmentLayer" type="TileMapLayer" parent="YSort" unique_id=1762805997]
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAPACMAAAAAAAAAAAAPACUAAAAAAAAAAAAaABIAAAAAAAAAAAARABUAAAAAAAAAAAAWABsAAAAAAAAAAAAXAA0AAAAAAAAAAAAZABAAAAABAAAAAAAZABEAAAABAAAAAAAUABEAAAABAAAAAAAUABIAAAABAAAAAAARAA0AAAABAAAAAAAEAAoAAAABAAAAAAAKAAEAAAABAAAAAAALAAQAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="PortalLayer" type="TileMapLayer" parent="YSort" unique_id=886502572]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAPACMAAAAAAAAAAAAPACUAAAAAAAAAAAAaABIAAAAAAAAAAAARABUAAAAAAAAAAAAWABsAAAAAAAAAAAAXAA0AAAAAAAAAAAAZABAAAAABAAAAAAAZABEAAAABAAAAAAAUABEAAAABAAAAAAAUABIAAAABAAAAAAARAA0AAAABAAAAAAAEAAoAAAABAAAAAAAKAAEAAAABAAAAAAALAAQAAAABAAAAAAAEAAYAAQAAAAAAAAAFAAcAAgAAAAAAAAA=")
 tile_set = SubResource("TileSet_yf5fn")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1325601746]
