@@ -37,7 +37,7 @@ func _on_game_started(_enter_data: Variant) -> void:
 
 
 func _on_game_exited(_exit_data: Variant) -> void:
-	print("started")
+	print("stopped")
 
 	hub.process_mode = Node.PROCESS_MODE_INHERIT
 	hub.show()

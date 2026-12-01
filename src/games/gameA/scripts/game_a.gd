@@ -43,7 +43,7 @@ func GameA_pause() -> void:
 func _on_pause_exit() -> void:
 	if get_tree().current_scene == self:
 		exit()
-		get_tree().change_scene_to_file("res://main.tscn")
+		#get_tree().change_scene_to_file("res://main.tscn")
 	else:
 		request_exit()
 
@@ -140,7 +140,7 @@ func _return_to_hub() -> void:
 		#exit()
 		#get_tree().change_scene_to_file("res://main.tscn")
 	else:
-		exit_requested.emit()
+		exit_requested.emit(0)
 
 
 func restart() -> void:
