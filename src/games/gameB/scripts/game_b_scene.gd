@@ -35,6 +35,8 @@ var note_speed = 300
 
 var remaining_rounds = 2
 
+var current_difficulty: int = 1
+
 var current_scene
 
 ## Called when the game is added to the scene tree. Note that _ready is called BEFORE enter.
@@ -127,7 +129,9 @@ func to_difficulty_select():
 	add_child(current_scene)
 
 func _on_difficulty_selected(difficulty: int) -> void:
-
+	current_difficulty = difficulty
+	if enemy:
+		enemy.difficulty = clampi(difficulty, RhythmEnemy.Difficulty.EASY, RhythmEnemy.Difficulty.HARD) as RhythmEnemy.Difficulty
 	var selected_bpm: float
 
 	match difficulty:
@@ -142,7 +146,8 @@ func _on_difficulty_selected(difficulty: int) -> void:
 #tests if the player pressed the key
 
 func _on_game_bplayer_lane_pressed(note_index: int) -> void:
-	print("Interaction signal received correctly Lane: ", note_index)
+	if is_instance_valid(current_scene) and current_scene.has_method("on_player_lane_pressed"):
+		current_scene.on_player_lane_pressed(note_index)
 
 
 func _on_enemy_score_changed(new_score: int) -> void:
@@ -168,6 +173,7 @@ func player_choose_exit():
 	
 func start_gameplay(selected_bpm: float) -> void:
 
+	current_scene.difficulty = current_difficulty
 	current_scene.queue_free()
 
 	current_scene = gameplay_scene.instantiate()
