@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://cb2mdr62qhikp"]
 
 [ext_resource type="Script" uid="uid://ds6g4pkhjix6d" path="res://core/scenes/start_scene.gd" id="1_tvop4"]
+[ext_resource type="Texture2D" uid="uid://bj3cyqw4kpucm" path="res://core/assets/start-background.png" id="2_bw7j6"]
 [ext_resource type="Texture2D" uid="uid://wdja25dwpt1v" path="res://core/assets/start_machine.png" id="3_djfxr"]
 [ext_resource type="Texture2D" uid="uid://b4cwqx82wf5tb" path="res://core/assets/start_button.png" id="3_plhlk"]
-[ext_resource type="AudioStream" uid="uid://bt2o7cxm2xqwf" path="res://core/music/arcade hub theme.wav" id="4_plhlk"]
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_51rwb"]
+[sub_resource type="Gradient" id="Gradient_djfxr"]
+offsets = PackedFloat32Array(0.10616438, 0.56164384, 0.90068495)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0.06849315, 0.06849315, 0.06849315, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kj3cu"]
+gradient = SubResource("Gradient_djfxr")
+fill_from = Vector2(0.021428572, 0.0023809525)
+fill_to = Vector2(0.9714286, 0.004761905)
 
 [node name="StartScene" type="Control" unique_id=1759806274]
 layout_mode = 3
@@ -17,25 +24,32 @@ grow_vertical = 2
 size_flags_horizontal = 4
 script = ExtResource("1_tvop4")
 
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=1616709089]
+modulate = Color(0.31246608, 0.31246608, 0.31246608, 1)
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("2_bw7j6")
+
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=1742581828]
-modulate = Color(0.0026177852, 0.002617789, 0.0026177862, 1)
+modulate = Color(1.4439226e-07, 0.8747793, 0.21936509, 0.56078434)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("CanvasTexture_51rwb")
+texture = SubResource("GradientTexture2D_kj3cu")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=780042705]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 202.0
-offset_top = -19.0
-offset_right = -179.0
-offset_bottom = 215.0
+offset_left = 253.0
+offset_top = -15.0
+offset_right = -198.0
+offset_bottom = 197.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_djfxr")
@@ -48,17 +62,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -319.0
-offset_top = -157.0
-offset_right = 257.0
-offset_bottom = 51.0
+offset_left = -294.0
+offset_top = -155.0
+offset_right = 282.0
+offset_bottom = 53.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("3_plhlk")
 stretch_mode = 0
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1107367282]
-stream = ExtResource("4_plhlk")
-autoplay = true
 
 [connection signal="pressed" from="EnterButton" to="." method="_on_enter_button_pressed"]

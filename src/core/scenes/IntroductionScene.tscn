@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://dh5bn4inohngm" path="res://core/assets/introduction_cutscene_dialogue_01.tres" id="2_3wr1h"]
 [ext_resource type="PackedScene" uid="uid://bqwwxohqe6up2" path="res://core/scenes/PlayerScene.tscn" id="2_caop8"]
 [ext_resource type="PackedScene" uid="uid://8u7o87nryac0" path="res://core/dialogue_system/DialogueSystem.tscn" id="4_15qy0"]
+[ext_resource type="AudioStream" uid="uid://bt2o7cxm2xqwf" path="res://core/music/arcade hub theme.wav" id="6_etkae"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
 normal = Vector2(0.003021042, -0.99999547)
@@ -62,6 +63,10 @@ offset_right = 1281.0
 offset_bottom = 721.0
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=327621343]
+stream = ExtResource("6_etkae")
+autoplay = true
 
 [connection signal="transition_sequence" from="." to="." method="_on_transition_sequence"]
 [connection signal="body_entered" from="ArcadeMachine" to="." method="_on_area_2d_body_entered"]
