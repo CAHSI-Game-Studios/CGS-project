@@ -96,9 +96,7 @@ func win() -> void:
 	if not _running or _finished or _restarting:
 		return
 	_finished = true
-	_stop_gameplay()
-	if ending_dialogue:
-		await _show_dialogue(ending_dialogue)
+	_show_result_preview(true)
 	request_exit()
 
 
@@ -226,6 +224,7 @@ func _on_death_zones_body_entered(body: Node2D) -> void:
 
 
 func _on_life_zones_body_entered(body: Node2D) -> void:
+	print("heal area touched by: ", body.name)
 	if body is GameAPlayer:
 		var player := body as GameAPlayer
 		player.heal(player.max_health)

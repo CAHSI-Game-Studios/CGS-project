@@ -116,16 +116,38 @@ text = "We meet again, Knight."
 next_dialogue = SubResource("Resource_6fxs1")
 metadata/_custom_type_script = "uid://pxo52x3jat8o"
 
+[sub_resource type="Resource" id="Resource_y2ix3"]
+script = ExtResource("5_qltko")
+speaker = "THE MAGE"
+text = "Wait... who are you?"
+metadata/_custom_type_script = "uid://pxo52x3jat8o"
+
 [sub_resource type="Resource" id="Resource_usn52"]
 script = ExtResource("5_qltko")
-speaker = "THE WIGHT KNIGHT"
-text = "test"
+speaker = "THE MAGE"
+text = "You are finally here !"
+next_dialogue = SubResource("Resource_y2ix3")
+metadata/_custom_type_script = "uid://pxo52x3jat8o"
+
+[sub_resource type="Resource" id="Resource_aae88"]
+script = ExtResource("5_qltko")
+speaker = "THE KNIGHT OF THE DEAD WEIGHT"
+text = "Let’s get this over with quickly, shall we?"
+metadata/_custom_type_script = "uid://pxo52x3jat8o"
+
+[sub_resource type="Resource" id="Resource_5q076"]
+script = ExtResource("5_qltko")
+speaker = "THE MAGE"
+text = "You’re finally here! Though I’m surprised you brought help, haha."
+text_duration = 2.0
+next_dialogue = SubResource("Resource_aae88")
 metadata/_custom_type_script = "uid://pxo52x3jat8o"
 
 [sub_resource type="Resource" id="Resource_ptxrs"]
 script = ExtResource("5_qltko")
 speaker = "THE KNIGHT OF THE DEAD WEIGHT"
-text = "test1"
+text = "So, we meet again."
+next_dialogue = SubResource("Resource_5q076")
 metadata/_custom_type_script = "uid://pxo52x3jat8o"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6tu7v"]
@@ -539,7 +561,7 @@ ending_dialogue = ExtResource("9_ending")
 metadata/_edit_vertical_guides_ = [768.0]
 metadata/_edit_horizontal_guides_ = [1234.0]
 
-[node name="Story" type="Node" parent="." unique_id=1712968684 node_paths=PackedStringArray("forest_trigger", "forest_encounter", "knight", "knight_spawn", "knight_leave", "oc_trigger", "oc_encounter", "ally", "boss_trigger", "boss")]
+[node name="Story" type="Node" parent="." unique_id=1712968684 node_paths=PackedStringArray("forest_trigger", "forest_encounter", "knight", "knight_spawn", "knight_leave", "oc_trigger", "oc_encounter", "ally", "boss_trigger", "boss_encounter")]
 script = ExtResource("7_og3w5")
 forest_trigger = NodePath("ForestTrigger")
 forest_encounter = NodePath("ForestEncounter")
@@ -551,7 +573,7 @@ oc_encounter = NodePath("OCEncounter")
 ally = NodePath("../OC")
 fight_with_oc_dialogue = SubResource("Resource_0bxou")
 boss_trigger = NodePath("BossTrigger")
-boss = NodePath("BossEncounter")
+boss_encounter = NodePath("BossEncounter")
 question_fight_boss_dialogue = SubResource("Resource_usn52")
 fight_boss_dialogue = SubResource("Resource_ptxrs")
 
@@ -799,8 +821,8 @@ dmg = 20
 
 [node name="BossEncounter" type="Node2D" parent="Story" unique_id=1764980710]
 
-[node name="GameAMage" parent="Story/BossEncounter" unique_id=2000508586 node_paths=PackedStringArray("player") instance=ExtResource("36_d2ofm")]
-position = Vector2(3592, 899)
+[node name="Mage" parent="Story/BossEncounter" unique_id=2000508586 node_paths=PackedStringArray("player") instance=ExtResource("36_d2ofm")]
+position = Vector2(3641, 931)
 player = NodePath("../../../Player")
 
 [node name="OC" parent="." unique_id=1128105033 node_paths=PackedStringArray("player") instance=ExtResource("36_kcvbb")]
@@ -809,7 +831,7 @@ player = NodePath("../Player")
 start_active = false
 
 [node name="Player" parent="." unique_id=102526350 instance=ExtResource("2_5hl2e")]
-position = Vector2(3215, 262)
+position = Vector2(182, 1504)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1358353285]
 zoom = Vector2(3, 3)
@@ -1260,6 +1282,7 @@ rotation = 1.5707964
 shape = SubResource("RectangleShape2D_v2nrw")
 
 [node name="Death Zones" type="Area2D" parent="Enviroment" unique_id=1672946069]
+collision_layer = 0
 
 [node name="CollisionShape2D45" type="CollisionShape2D" parent="Enviroment/Death Zones" unique_id=1683999939]
 position = Vector2(540, 711)

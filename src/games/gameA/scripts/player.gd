@@ -21,7 +21,7 @@ var facing_left = false
 var health = 100
 var stamina = 100
 
-var max_health = health
+var max_health = 100
 var max_stamina = stamina
 
 var is_stamina_regen = false

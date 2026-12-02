@@ -158,3 +158,7 @@ func prepare_attack():
 	modulate = Color(1.0, 0.5, 0.5)
 	await wait(windup_time)
 	modulate = Color.WHITE
+
+func activate() -> void:
+	$BossUI.show()
+	process_mode = Node.PROCESS_MODE_INHERIT

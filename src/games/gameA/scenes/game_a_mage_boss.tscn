@@ -192,6 +192,9 @@ recovery_time = 0.5
 attack_cooldown = 0.5
 knockback_heavy_speed = 100.0
 
+[node name="BossUI" parent="." index="4" unique_id=1415372628]
+visible = false
+
 [node name="AnimatedSprite2D" parent="." index="5" unique_id=12564778]
 y_sort_enabled = false
 scale = Vector2(1, 1)
