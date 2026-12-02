@@ -25,7 +25,7 @@ func _physics_process(_delta: float) -> void:
 	
 	
 	if input_direction == Vector2.ZERO:
-		$AnimatedSprite2D.stop()
+		$AnimatedSprite2D.play("idle")
 		
 	elif abs(input_direction.x) >= abs(input_direction.y):
 		if input_direction.x >= 0:

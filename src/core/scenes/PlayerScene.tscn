@@ -2,12 +2,29 @@
 
 [ext_resource type="Script" uid="uid://tsjdgjm6fuwa" path="res://core/scripts/player.gd" id="1_mhyra"]
 [ext_resource type="Texture2D" uid="uid://ijsirn7k5wc5" path="res://core/assets/BernieSmith_Walking_Left-Sheet.png" id="2_02d52"]
+[ext_resource type="Texture2D" uid="uid://c25uiaa86pbfu" path="res://core/assets/BernieSmith_Front_Right-Sheet.png" id="2_04thy"]
 [ext_resource type="Texture2D" uid="uid://ctywhpascgb7" path="res://core/assets/BernieSmith_Walking_Down-Sheet.png" id="2_a2i8t"]
 [ext_resource type="Texture2D" uid="uid://0kh3tj0ce4tv" path="res://core/assets/BernieSmith_Walking_Right-Sheet.png" id="3_jvqrc"]
 [ext_resource type="Texture2D" uid="uid://4x7aonghixdh" path="res://core/assets/BernieSmith_Walking_Up-Sheet.png" id="5_04thy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
 size = Vector2(8.700001, 19.650002)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_04thy"]
+atlas = ExtResource("2_04thy")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lqd2m"]
+atlas = ExtResource("2_04thy")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjujv"]
+atlas = ExtResource("2_04thy")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cebn3"]
+atlas = ExtResource("2_04thy")
+region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jrwdu"]
 atlas = ExtResource("2_a2i8t")
@@ -141,6 +158,23 @@ region = Rect2(448, 0, 64, 64)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_04thy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lqd2m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vjujv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cebn3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_jrwdu")
 }, {
 "duration": 1.0,
@@ -195,7 +229,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"move_left",
-"speed": 5.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -224,7 +258,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"move_right",
-"speed": 5.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
