@@ -13,10 +13,10 @@ script = ExtResource("1_gcj08")
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1873402215]
 
 [node name="GameBplayer" parent="." unique_id=1405707498 instance=ExtResource("3_svbff")]
-position = Vector2(-236, 1069)
+position = Vector2(446, 1035)
 
 [node name="player_b_enemy" parent="." unique_id=1418312323 instance=ExtResource("3_uhp4j")]
-position = Vector2(953.00006, 587)
+position = Vector2(233, 436)
 scale = Vector2(0.17, 0.17)
 
 [node name="PauseMenu" parent="." unique_id=2007257531 instance=ExtResource("4_pause")]
