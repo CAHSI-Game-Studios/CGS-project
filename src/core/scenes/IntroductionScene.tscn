@@ -24,9 +24,9 @@ scale = Vector2(4, 4)
 texture = ExtResource("1_6x27y")
 
 [node name="Player" parent="." unique_id=1423827142 instance=ExtResource("2_caop8")]
-position = Vector2(97, 521)
+position = Vector2(120, 412)
 scale = Vector2(21, 21)
-speed = 100.0
+speed = 150.0
 only_horizontal = true
 
 [node name="Borders" type="StaticBody2D" parent="." unique_id=1748695024]
@@ -69,6 +69,7 @@ stream = ExtResource("6_etkae")
 autoplay = true
 
 [node name="Fade-In" type="CanvasLayer" parent="." unique_id=521807215]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Fade-In" unique_id=1171795312]
 anchors_preset = 15
