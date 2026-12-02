@@ -11,6 +11,7 @@ enum Difficulty { EASY, MEDIUM, HARD }
 		setup_difficulty()
 
 @onready var hit_zone: Area2D = get_node_or_null("HitZone")
+@onready var sprite: Sprite2D = $Sprite2D
 
 var enemy_score: int = 0
 var hit_chance: float = 0.75
@@ -54,3 +55,10 @@ func reset() -> void:
 	enemy_score = 0
 	_hit_note_ids.clear()
 	score_changed.emit(enemy_score)
+	
+var fps := 6.0
+var _t := 0.0
+
+func _process(delta: float) -> void:
+	_t += delta * fps
+	sprite.frame = int(_t) % (sprite.hframes * sprite.vframes)
