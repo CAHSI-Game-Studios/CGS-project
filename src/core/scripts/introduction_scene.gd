@@ -4,10 +4,14 @@ signal transition_sequence
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var tween2: Tween = create_tween()
+	tween2.tween_property($"Fade-In/ColorRect", "modulate:a",0.0,2).from(2.0)
+	await tween2.finished
 	$DialogueSystem.open_system()
 	$Player.can_move = false
 	$Timer.start()
 	$DialogueSystem.set_current_dialogue(starting_dialogue)
+	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b4cwqx82wf5tb" path="res://core/assets/start_button.png" id="3_plhlk"]
 
 [sub_resource type="Gradient" id="Gradient_djfxr"]
-offsets = PackedFloat32Array(0.10616438, 0.56164384, 0.90068495)
+offsets = PackedFloat32Array(0.10616438, 0.56164384, 0.8938356)
 colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0.06849315, 0.06849315, 0.06849315, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_kj3cu"]
