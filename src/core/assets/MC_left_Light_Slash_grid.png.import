@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbxkjn6rxmpy0"
-path="res://.godot/imported/Dungeon_Tileset.png-ad8816c2fcbb7393a0ec4403c923ec5b.ctex"
+uid="uid://cublvqdqnthkf"
+path="res://.godot/imported/MC_left_Light_Slash_grid.png-e7496349e8decef695bff5269e30508e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/gameA/assets/Dungeon_Tileset.png"
-dest_files=["res://.godot/imported/Dungeon_Tileset.png-ad8816c2fcbb7393a0ec4403c923ec5b.ctex"]
+source_file="res://core/assets/MC_left_Light_Slash_grid.png"
+dest_files=["res://.godot/imported/MC_left_Light_Slash_grid.png-e7496349e8decef695bff5269e30508e.ctex"]
 
 [params]
 

@@ -18,6 +18,7 @@ bg_color = Color(0.75158876, 0.025840001, 0.050708726, 1)
 collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_njvlo")
+dmg = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1901063338]
 position = Vector2(0, -12)
@@ -62,6 +63,7 @@ step = 5.0
 show_percentage = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=12564778]
+y_sort_enabled = true
 position = Vector2(0, -13.000001)
 scale = Vector2(0.8, 0.8)
 sprite_frames = SubResource("SpriteFrames_njvlo")

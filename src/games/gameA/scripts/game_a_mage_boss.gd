@@ -144,7 +144,7 @@ func attack_homing_orb()-> void:
 		return
 	
 	var orb : GameAProjectile = orb_scene.instantiate()
-	orb.direction = global_position.direction_to(player.global_position)
+	orb.direction = global_position.direction_to(target.global_position)
 	orb.speed = orb_speed
 	orb.damage = orb_damage
 	orb.target = player

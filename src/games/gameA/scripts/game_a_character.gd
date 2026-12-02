@@ -40,11 +40,11 @@ func get_health_bar() -> ProgressBar:
 func _physics_process(delta: float) -> void:
 	if is_knocked_back():
 		update_knockback(delta)
-		return
-
-	if not can_act():
-		return
-	update_behavior(delta)
+	elif not can_act():
+		stop_moving()
+	else:
+		update_behavior(delta)
+	update_animation()
 
 func can_act() -> bool:
 	return true

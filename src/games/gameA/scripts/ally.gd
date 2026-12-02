@@ -1,9 +1,13 @@
 class_name GameAAlly
 extends GameACharacter
 
+signal arrived
+
 enum State { FOLLOW, ENGAGE, RETURN, ATTACK }
 
 @export var player: CharacterBody2D
+# if false, the ally starts hidden and inactive until activate() is called
+@export var start_active: bool = true
 
 # ------- FOLLOW ----------------
 @export var follow_distance: float = 60.0
@@ -23,6 +27,9 @@ enum State { FOLLOW, ENGAGE, RETURN, ATTACK }
 @export var attack_windup: float = 0.3
 @export var attack_cooldown: float = 0.8
 @export var attack_offset: float = 24.0
+@export var slash_animation: String = "slash"
+# rotation of the slash art when it points right; -90 if the art is drawn facing down
+@export var slash_rotation_offset: float = -90.0
 
 @onready var attack_area: Area2D = $AttackArea
 @onready var hitbox: Area2D = $Hitbox
@@ -34,31 +41,64 @@ var retarget_timer: float = 0.0
 var attack_cooldown_timer: float = 0.0
 
 var is_downed = false
-
+# while true the ally stands still (idle) and ignores the player and enemies
+var is_waiting = false
+# scripted walk used by cutscenes (see walk_to)
+var is_walking = false
+var walk_target: Vector2
+var is_active = true
+var facing_back: bool = false
 #-------- SPRITES -----------
+@onready var slash: AnimatedSprite2D = $AttackArea/Slash
+
+
 func update_animation() -> void:
 	if sprite == null:
 		return
-
-	if velocity.length() < 5.0:
-		play_animation("idle")
+	var real_velocity := get_real_velocity()
+	if real_velocity.length() < 5.0:
+		var animation = null
+		if facing_back: animation = "idle_back"
+		else: animation = "idle_front"
+		play_animation(animation)
 		return
-
-	if velocity.y < 0 and abs(velocity.y) > abs(velocity.x):
+	facing_back = real_velocity.y < 0 and abs(real_velocity.y) > abs(real_velocity.x)
+	if facing_back:
 		play_animation("walk_back")
 	else:
 		play_animation("walk_front")
+	if abs(real_velocity.x) > 5.0:
+		sprite.flip_h = real_velocity.x > 0
 
-	if abs(velocity.x) > 5.0:
-		sprite.flip_h = velocity.x > 0
-	
+
 func _ready() -> void:
 	super()
 	add_to_group("allies")
 	attack_area.monitoring = false
+	slash.hide()
+	slash.animation_finished.connect(slash.hide)
+	if not start_active:
+		deactivate()
 
 func can_act() -> bool:
-	return player != null and player is GameAPlayer and not is_downed
+	return player != null and player is GameAPlayer and not is_downed and (not is_waiting or is_walking)
+
+# ------- ACTIVATION ----------------
+## Shows the ally and turns its AI on.
+func activate() -> void:
+	is_active = true
+	show()
+	process_mode = Node.PROCESS_MODE_INHERIT
+	add_to_group("allies")
+
+## Hides the ally and turns its AI off. Enemies ignore it while inactive.
+func deactivate() -> void:
+	is_active = false
+	hide()
+	process_mode = Node.PROCESS_MODE_DISABLED
+	remove_from_group("allies")
+	target = null
+	state = State.FOLLOW
 
 func die() -> void:
 	is_downed = true
@@ -68,19 +108,26 @@ func die() -> void:
 	stop_moving()
 	hitbox.set_deferred("monitorable", false)
 	attack_area.set_deferred("monitoring", false)
+	slash.hide()
 	modulate = Color(0.5, 0.5, 0.5)
 
 func revive(revive_health: int) -> void:
 	is_downed = false
 	health = revive_health
 	if health_bar:
-		hitbox.set_deferred("monitorable", true)
+		health_bar.value = health
+	hitbox.set_deferred("monitorable", true)
 	modulate = Color.WHITE
 
+# enemies use this to ignore the ally while it is downed or inactive
 func is_dead():
-	return is_downed
-	
+	return is_downed or not is_active
+
 func update_behavior(delta: float)-> void:
+	if is_walking:
+		update_walk()
+		return
+
 	attack_cooldown_timer -= delta
 
 	retarget_timer -= delta
@@ -116,7 +163,29 @@ func update_behavior(delta: float)-> void:
 		State.ATTACK:
 			# controlled by start_attack() through its awaits
 			pass
-	update_animation()
+
+# ------- SCRIPTED WALK ----------------
+## Moves the ally to a point instantly, without walking.
+func teleport_to(point: Vector2) -> void:
+	global_position = point
+	velocity = Vector2.ZERO
+	knockback_velocity = Vector2.ZERO
+
+## Walks in a straight line to a point, ignoring the AI. Use it with await.
+func walk_to(point: Vector2) -> void:
+	walk_target = point
+	is_walking = true
+	await arrived
+
+func update_walk() -> void:
+	var offset := walk_target - global_position
+	if offset.length() <= 4.0:
+		is_walking = false
+		stop_moving()
+		arrived.emit()
+		return
+	velocity = offset.normalized() * SPEED
+	move_and_slide()
 
 # ------- FOLLOW ----------------
 func follow_player() -> void:
@@ -162,6 +231,9 @@ func is_valid_target(enemy) -> bool:
 		return false
 	if enemy.has_method("is_dead") and enemy.is_dead():
 		return false
+	# enemies of an encounter that hasn't started are hidden
+	if not enemy.is_visible_in_tree():
+		return false
 	return enemy.global_position.distance_to(player.global_position) <= leash_radius
 
 # ------- ATTACK ----------------
@@ -183,7 +255,20 @@ func start_attack() -> void:
 	attack_area.position = direction * attack_offset
 	attack_area.rotation = direction.angle()
 
+	# face the target while attacking
+	facing_back = direction.y < 0 and abs(direction.y) > abs(direction.x)
+	if sprite and abs(direction.x) > 0.1:
+		sprite.flip_h = direction.x > 0
+
 	await get_tree().create_timer(attack_windup, false).timeout
+	# it can be knocked out during the windup
+	if is_downed:
+		return
+
+	slash.global_position = attack_area.global_position
+	slash.global_rotation = direction.angle() + deg_to_rad(slash_rotation_offset)
+	slash.show()
+	slash.play(slash_animation)
 
 	attack_area.monitoring = true
 	await get_tree().physics_frame

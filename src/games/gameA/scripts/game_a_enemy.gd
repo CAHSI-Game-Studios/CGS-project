@@ -29,7 +29,6 @@ func update_animation() -> void:
 func _physics_process(delta: float) -> void:
 	update_target(delta)
 	super(delta)
-	update_animation()
 
 func can_act() -> bool:
 	return is_valid_target(target)

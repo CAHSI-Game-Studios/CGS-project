@@ -16,7 +16,7 @@ script = ExtResource("1_ig7tw")
 terminal = NodePath("terminal")
 game_a = ExtResource("10_game_a")
 
-[node name="HubScene" parent="." instance=ExtResource("9_hub")]
+[node name="HubScene" parent="." unique_id=1350188014 instance=ExtResource("9_hub")]
 
 [node name="GameManager" type="Node" parent="." unique_id=1170578248]
 script = ExtResource("2_0xm2m")

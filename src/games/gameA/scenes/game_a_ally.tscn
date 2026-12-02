@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://f3gretpawnsv"]
 
 [ext_resource type="Script" uid="uid://clq2hu61hrkav" path="res://games/gameA/scripts/ally.gd" id="1_8cjbb"]
+[ext_resource type="Texture2D" uid="uid://doxwc6b4rwpgi" path="res://core/assets/MC_Heavy_Slash_grid.png" id="2_ecdpf"]
 [ext_resource type="Texture2D" uid="uid://37d76wir6who" path="res://games/gameA/assets/Knight_of_the_dead_weight/Idle_animation/Back_Knight_idle_animation_sword1.png" id="2_f5xsg"]
 [ext_resource type="Texture2D" uid="uid://b05femv4pny5l" path="res://games/gameA/assets/Knight_of_the_dead_weight/Idle_animation/Back_Knight_idle_animation_sword2.png" id="3_ecdpf"]
 [ext_resource type="Texture2D" uid="uid://dxady62kduox3" path="res://games/gameA/assets/Knight_of_the_dead_weight/Idle_animation/Back_Knight_idle_animation_sword3.png" id="4_srbb8"]
@@ -30,9 +31,6 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lckfg"]
 bg_color = Color(0.75158876, 0.025840001, 0.050708726, 1)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bb0j3"]
-size = Vector2(38, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7shpc"]
 atlas = ExtResource("2_f5xsg")
@@ -211,7 +209,97 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_srbb8"]
+atlas = ExtResource("2_ecdpf")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pttx4"]
+atlas = ExtResource("2_ecdpf")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2lsui"]
+atlas = ExtResource("2_ecdpf")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i30u8"]
+atlas = ExtResource("2_ecdpf")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxknj"]
+atlas = ExtResource("2_ecdpf")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gl74q"]
+atlas = ExtResource("2_ecdpf")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6q38j"]
+atlas = ExtResource("2_ecdpf")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rv2kh"]
+atlas = ExtResource("2_ecdpf")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8ydy"]
+atlas = ExtResource("2_ecdpf")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dlq0"]
+atlas = ExtResource("2_ecdpf")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qaxdn"]
+atlas = ExtResource("2_ecdpf")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bb0j3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_srbb8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pttx4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2lsui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i30u8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxknj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gl74q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6q38j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rv2kh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8ydy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0dlq0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qaxdn")
+}],
+"loop": 0,
+"name": &"slash",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bb0j3"]
+size = Vector2(38, 40)
+
 [node name="Ally" type="CharacterBody2D" unique_id=1128105033]
+y_sort_enabled = true
+collision_layer = 9
 collision_mask = 4
 script = ExtResource("1_8cjbb")
 health = 300
@@ -256,17 +344,21 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_lckfg")
 step = 5.0
 show_percentage = false
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=126611209]
+scale = Vector2(0.69687504, 0.66562504)
+sprite_frames = SubResource("SpriteFrames_6tu7v")
+animation = &"walk_back"
+frame_progress = 0.7129291
+
 [node name="AttackArea" type="Area2D" parent="." unique_id=1153014219]
 collision_layer = 0
 collision_mask = 2
 
+[node name="Slash" type="AnimatedSprite2D" parent="AttackArea" unique_id=358515735]
+visible = false
+sprite_frames = SubResource("SpriteFrames_bb0j3")
+animation = &"slash"
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1623149569]
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_bb0j3")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=126611209]
-position = Vector2(-1, -4.0000005)
-scale = Vector2(0.8, 0.8)
-sprite_frames = SubResource("SpriteFrames_6tu7v")
-animation = &"idle_front"
-frame_progress = 0.12693407

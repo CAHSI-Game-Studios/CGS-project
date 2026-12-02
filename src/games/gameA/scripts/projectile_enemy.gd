@@ -92,7 +92,7 @@ func start_cooldown():
 	state_timer = cooldown_time
 
 func set_up_projectile(projectile : GameAProjectile)->void:
-	projectile.direction = global_position.direction_to(player.global_position)
+	projectile.direction = global_position.direction_to(target.global_position)
 	projectile.speed = projectile_speed
 	projectile.damage = dmg
 	

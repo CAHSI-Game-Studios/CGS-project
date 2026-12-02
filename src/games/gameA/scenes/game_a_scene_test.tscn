@@ -4,10 +4,20 @@
 [ext_resource type="PackedScene" uid="uid://vvwtswnncswr" path="res://games/gameA/scenes/game_a_mage_boss.tscn" id="2_hbpco"]
 [ext_resource type="PackedScene" uid="uid://f3gretpawnsv" path="res://games/gameA/scenes/game_a_ally.tscn" id="3_f64rh"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6q2fr"]
+size = Vector2(200.22217, 287.04068)
+
 [node name="GameASceneTest" unique_id=2141663944 instance=ExtResource("1_vymsj")]
 
 [node name="Player" parent="." index="0" unique_id=102526350]
-position = Vector2(3621, 1032)
+position = Vector2(201, 1144)
+
+[node name="CollisionShape2D89" type="CollisionShape2D" parent="Enviroment/MapCollision" parent_id_path=PackedInt32Array(195528699) index="61" unique_id=1401450299]
+position = Vector2(4189, 822)
+shape = SubResource("RectangleShape2D_6q2fr")
+
+[node name="projectileEnemy" parent="Characters" parent_id_path=PackedInt32Array(1286155091) index="2" unique_id=1196949053]
+biome = 2
 
 [node name="Enemies#Ally" parent="Characters" parent_id_path=PackedInt32Array(1286155091) index="3" unique_id=1128105033 node_paths=PackedStringArray("player") instance=ExtResource("3_f64rh")]
 position = Vector2(3594, 1133)

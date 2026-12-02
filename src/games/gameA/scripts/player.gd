@@ -11,6 +11,7 @@ class_name GameAPlayer
 
 var SPEED = 80
 var facing_direction = Vector2.DOWN
+var facing_left = false
 
 
 # -------------------------
@@ -29,6 +30,7 @@ var is_attack_cooldown = false
 var is_heavy_attack_cooldown = false
 var is_blocking = false
 var is_stunned = false
+var is_frozen = false
 var was_blocking = false
 
 
@@ -40,6 +42,10 @@ var base_damage = 20
 var heavy_damage = 30
 var crit_chance = 0.05
 var crit_multiplier = 2.0
+
+# rotation of the slash art when it points right; -90 if the art is drawn facing down
+@export var slash_rotation_offset = -90.0
+@onready var slash: AnimatedSprite2D = find_child("slash")
 
 
 # -------------------------
@@ -61,6 +67,9 @@ func _ready():
 	$bubble.hide()
 	$bubble.animation_finished.connect(_on_bubble_animation_finished)
 
+	slash.hide()
+	slash.animation_finished.connect(slash.hide)
+
 
 # -------------------------
 # MAIN PLAYER LOOP
@@ -70,8 +79,9 @@ func _physics_process(_delta: float) -> void:
 	
 	update_bubble()
 	
-	if is_stunned:
+	if is_stunned or is_frozen:
 		velocity = Vector2.ZERO
+		update_idle(facing_direction)
 		return
 
 	var direction = Vector2(
@@ -131,6 +141,8 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_pressed("game_a_blocking"):
 		is_blocking=true
 		direction = Vector2.ZERO
+		is_stamina_regen = false
+		$stamina_regen.start()
 
 	else:
 		is_blocking=false
@@ -169,61 +181,31 @@ func _physics_process(_delta: float) -> void:
 # -------------------------
 
 func update_animation(direction):
+	# remember the last side for the idle animation
+	if direction.x != 0:
+		facing_left = direction.x < 0
 
-	if direction == Vector2.UP:
-		$animations.play("move_up")
-
-	elif direction == Vector2.DOWN:
-		$animations.play("move_down")
-
-	elif direction == Vector2.LEFT:
-		$animations.play("move_left")
-
-	elif direction == Vector2.RIGHT:
-		$animations.play("move_right")
-
-	elif direction == Vector2(1, -1):
-		$animations.play("move_up_right")
-
-	elif direction == Vector2(-1, -1):
-		$animations.play("move_up_left")
-
-	elif direction == Vector2(1, 1):
-		$animations.play("move_down_right")
-
-	elif direction == Vector2(-1, 1):
-		$animations.play("move_down_left")
+	# diagonals use the side animation
+	if abs(direction.x) >= abs(direction.y):
+		if direction.x < 0:
+			$animations.play("walk_left")
+		else:
+			$animations.play("walk_right")
+	elif direction.y < 0:
+		$animations.play("walk_up")
+	else:
+		$animations.play("walk_down")
 
 
 # -------------------------
 # IDLE ANIMATIONS
 # -------------------------
 
-func update_idle(direction):
-
-	if direction == Vector2.UP:
-		$animations.play("idle_up")
-
-	elif direction == Vector2.DOWN:
-		$animations.play("idle_down")
-
-	elif direction == Vector2.LEFT:
+func update_idle(_direction):
+	if facing_left:
 		$animations.play("idle_left")
-
-	elif direction == Vector2.RIGHT:
+	else:
 		$animations.play("idle_right")
-
-	elif direction == Vector2(1, -1):
-		$animations.play("idle_up_right")
-
-	elif direction == Vector2(-1, -1):
-		$animations.play("idle_up_left")
-
-	elif direction == Vector2(1, 1):
-		$animations.play("idle_down_right")
-
-	elif direction == Vector2(-1, 1):
-		$animations.play("idle_down_left")
 
 
 # -------------------------
@@ -310,18 +292,26 @@ func update_attack_area(direction):
 
 func attack(a):
 	if a=="k":
-		$attack_area/temp_visual.show()
+		play_slash($attack_area)
 		$attack_area/attack_collision.disabled = false
 		await get_tree().create_timer(0.2, false).timeout
-		$attack_area/temp_visual.hide()
 		$attack_area/attack_collision.disabled = true
 	
 	elif a=="l":
-		$heavy_attack_area/temp_visual.show()
+		play_slash($heavy_attack_area)
 		$heavy_attack_area/attack_collision.disabled = false
 		await get_tree().create_timer(0.2, false).timeout
-		$heavy_attack_area/temp_visual.hide()
 		$heavy_attack_area/attack_collision.disabled = true
+
+
+func play_slash(area):
+	# place the slash on the attack area, facing the attack direction
+	slash.global_position = area.global_position
+	slash.global_rotation = facing_direction.angle() + deg_to_rad(slash_rotation_offset)
+	slash.show()
+	# restart it even if the previous slash is still playing
+	slash.stop()
+	slash.play("slash")
 
 
 # -------------------------

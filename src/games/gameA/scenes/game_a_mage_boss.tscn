@@ -171,7 +171,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="GameASkeletonBoss" unique_id=1796773824 instance=ExtResource("1_cf4ra")]
+[node name="GameAMage" unique_id=1796773824 instance=ExtResource("1_cf4ra")]
 script = ExtResource("2_8chql")
 preferred_min_distance = 100.0
 preferred_max_distance = 150.0
@@ -193,6 +193,7 @@ attack_cooldown = 0.5
 knockback_heavy_speed = 100.0
 
 [node name="AnimatedSprite2D" parent="." index="5" unique_id=12564778]
+y_sort_enabled = false
 scale = Vector2(1, 1)
 sprite_frames = SubResource("SpriteFrames_swa8r")
 animation = &"idle"

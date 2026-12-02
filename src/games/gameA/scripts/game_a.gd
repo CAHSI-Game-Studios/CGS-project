@@ -8,6 +8,7 @@ const PauseMenu := preload("res://core/scenes/pause_menu.gd")
 @export var opening_dialogue: Dialogue
 @export var before_fight_dialogue: Dialogue
 @export var after_fight_dialogue: Dialogue
+@export var who_whas_that_dialogue : Dialogue
 @export var boss_fight_dialogue: Dialogue
 @export var ending_dialogue: Dialogue
 

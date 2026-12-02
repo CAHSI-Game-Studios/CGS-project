@@ -21,6 +21,7 @@ func _physics_process(delta: float) -> void:
 	global_position += direction * speed* delta
 
 func _on_area_entered(area : Area2D):
+
 	if area.get_parent() == null: return
 	var target := area.get_parent()
 	if target is GameAAlly :
@@ -32,4 +33,5 @@ func _on_area_entered(area : Area2D):
 	queue_free()
 
 func _on_body_entered(body : Node2D):
+	print(body.name)
 	queue_free()

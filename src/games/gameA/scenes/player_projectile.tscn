@@ -51,7 +51,7 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_us073")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=184114486]
-scale = Vector2(0.8, 0.8)
+scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_6tu7v")
 autoplay = "default"
 frame_progress = 0.4021387

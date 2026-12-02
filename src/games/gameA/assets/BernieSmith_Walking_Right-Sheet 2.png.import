@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdttaja4pcny2"
-path="res://.godot/imported/MC_Heavy_Slash.png-e5e213c2bf60f9bf6a2f9a432dbd0c78.ctex"
+uid="uid://7henhlyi7voc"
+path="res://.godot/imported/BernieSmith_Walking_Right-Sheet 2.png-b51d5823ea6513bf14b174eb6cd88055.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://core/assets/MC_Heavy_Slash.png"
-dest_files=["res://.godot/imported/MC_Heavy_Slash.png-e5e213c2bf60f9bf6a2f9a432dbd0c78.ctex"]
+source_file="res://games/gameA/assets/BernieSmith_Walking_Right-Sheet 2.png"
+dest_files=["res://.godot/imported/BernieSmith_Walking_Right-Sheet 2.png-b51d5823ea6513bf14b174eb6cd88055.ctex"]
 
 [params]
 
