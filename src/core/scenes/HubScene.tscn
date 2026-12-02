@@ -9,8 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://c5t465hwndbkb" path="res://core/assets/Rocky hub bottom tiles.png" id="7_hgplc"]
 [ext_resource type="Texture2D" uid="uid://cqvpqcfanf46j" path="res://core/assets/Environment Doppio.png" id="8_ivi1b"]
 [ext_resource type="PackedScene" uid="uid://dq5qe7x4xn88x" path="res://core/scenes/HubPlayerScene.tscn" id="9_8cmga"]
+[ext_resource type="Texture2D" uid="uid://cn6jko7qt1dfl" path="res://core/assets/hub_Castle_Portal.png" id="9_atufe"]
 [ext_resource type="Script" uid="uid://cnfikk2s3mwcl" path="res://core/scripts/portals.gd" id="10_atufe"]
-[ext_resource type="Texture2D" uid="uid://di0wegekvy7u3" path="res://core/assets/Doppio Interactables.png" id="12_kcmba"]
+[ext_resource type="Texture2D" uid="uid://ldmdq28qut04" path="res://core/assets/hub_circus_portal.png" id="10_ii4t6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ivi1b"]
 texture = ExtResource("7_hgplc")
@@ -604,20 +605,12 @@ physics_layer_0/collision_layer = 4
 sources/0 = SubResource("TileSetAtlasSource_51rwb")
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_atufe"]
-radius = 30.0
-height = 97.84003
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ejaxc"]
-atlas = ExtResource("8_ivi1b")
-region = Rect2(0, 23.75, 65, 104.25)
+radius = 63.028564
+height = 126.05713
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tu6no"]
-radius = 25.0
-height = 134.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tdd5b"]
-atlas = ExtResource("12_kcmba")
-region = Rect2(65.168564, 0, 96.831436, 136)
+radius = 38.0
+height = 120.84
 
 [node name="HubScene" type="Node2D" unique_id=200793545]
 
@@ -660,37 +653,49 @@ y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAPACMAAAAAAAAAAAAPACUAAAAAAAAAAAAaABIAAAAAAAAAAAARABUAAAAAAAAAAAAWABsAAAAAAAAAAAAXAA0AAAAAAAAAAAAZABAAAAABAAAAAAAZABEAAAABAAAAAAAUABEAAAABAAAAAAAUABIAAAABAAAAAAARAA0AAAABAAAAAAAEAAoAAAABAAAAAAAKAAEAAAABAAAAAAALAAQAAAABAAAAAAA=")
 tile_set = SubResource("TileSet_yf5fn")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1325601746]
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=181018691]
-build_mode = 1
-polygon = PackedVector2Array(-103, -91, -63, -49, 223, -193, 256, -178, 320, -209, 352, -194, 385, -210, 481, -161, 453, -145, 480, -129, 451, -113, 481, -96, 419, -66, 448, -49, 418, -33, 448, -17, 386, 15, 447, 39, 479, 30, 491, 36, 513, 33, 512, 16, 512, 17, 540, -2, 511, -15, 540, -33, 512, -47, 539, -66, 511, -80, 540, -98, 513, -112, 640, -178, 800, -98, 771, -80, 831, -50, 802, -32, 832, -18, 775, 14, 800, 31, 771, 48, 801, 64, 773, 79, 799, 96, 766, 113, 673, 65, 642, 80, 596, 58, 578, 55, 529, 81, 482, 95, 448, 89, 419, 95, 447, 110, 418, 128, 447, 143, 418, 161, 449, 176, 420, 190, 448, 207, 507, 175, 481, 159, 575, 111, 640, 144, 611, 160, 639, 175, 611, 192, 735, 251, 764, 238, 704, 207, 832, 144, 865, 159, 892, 144, 863, 128, 923, 96, 896, 80, 989, 32, 960, 16, 1025, -19, 1057, -1, 1090, -26, 1131, -6, 1120, 27, 1118, 30, 1153, 15, 1184, 31, 1217, 14, 1281, 47, 1254, 62, 1313, 96, 1343, 78, 1376, 93, 1441, 63, 1471, 78, 1505, 64, 1569, 97, 1541, 113, 1760, 226, 1731, 240, 1791, 271, 1762, 289, 1792, 305, 1763, 320, 1823, 354, 1795, 366, 1824, 385, 1797, 398, 1857, 434, 1828, 446, 1889, 481, 1858, 495, 1891, 513, 1860, 528, 1887, 544, 1860, 560, 1889, 578, 1827, 609, 1858, 625, 1796, 658, 1825, 675, 1703, 737, 1726, 754, 1631, 802, 1598, 790, 1505, 835, 1470, 820, 1405, 849, 1376, 834, 1310, 867, 1281, 850, 1247, 866, 1215, 847, 1148, 882, 1019, 815, 984, 836, 768, 718, 797, 702, 735, 670, 764, 657, 736, 639, 766, 623, 736, 606, 767, 590, 736, 577, 767, 558, 703, 527, 733, 510, 701, 495, 735, 477, 703, 461, 799, 416, 768, 401, 795, 385, 769, 370, 800, 351, 770, 336, 771, 325, 671, 272, 643, 270, 672, 287, 643, 301, 672, 318, 644, 336, 673, 350, 641, 390, 641, 412, 607, 429, 577, 413, 575, 400, 549, 413, 513, 433, 484, 419, 447, 463, 441, 487, 450, 511, 415, 544, 406, 569, 480, 605, 473, 849, 352, 891, 192, 828, 152, 849, 67, 802, 71, 652, 156, 608, 133, 592, 262, 527, 289, 541, 352, 509, 354, 446, 385, 428, 383, 370, 288, 330, 288, 317, 323, 300, 318, 271, 397, 222, 319, 242, 287, 260, 256, 249, 222, 259, 160, 228, 99, 256, -61, 177, -23, 152, -30, 128, -36, 94, -64, 78, -33, 64, -34, 32, -64, 13, -6, -14, -63, -49, -124, 154, 1, 485, -10, 828, 480, 1057, 634, 1059, 1082, 962, 1711, 925, 1970, 615, 1892, 196, 1029, -249, 425, -251, 233, -248)
-
-[node name="PortalGameA" type="Area2D" parent="." unique_id=1722792193]
-position = Vector2(1000, 400)
+[node name="PortalGameA" type="Area2D" parent="YSort" unique_id=1722792193]
+position = Vector2(1273.17, 548.95)
+scale = Vector2(0.7, 0.7)
 script = ExtResource("10_atufe")
 game_path = "res://games/gameA/scenes/GameAScene.tscn"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PortalGameA" unique_id=1898350222]
-position = Vector2(-2, -1.92)
+[node name="Sprite2D" type="Sprite2D" parent="YSort/PortalGameA" unique_id=297639067]
+texture = ExtResource("9_atufe")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/PortalGameA" unique_id=1898350222]
+position = Vector2(65.3, 83.84)
+scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("CapsuleShape2D_atufe")
 
-[node name="Sprite2D" type="Sprite2D" parent="PortalGameA" unique_id=297639067]
-modulate = Color(1, 0.24313726, 0, 1)
-texture = SubResource("AtlasTexture_ejaxc")
-
-[node name="PortalGameB" type="Area2D" parent="." unique_id=1394901850]
+[node name="PortalGameB" type="Area2D" parent="YSort" unique_id=1394901850]
 position = Vector2(193.63, 0)
+scale = Vector2(0.7, 0.7)
 collision_layer = 5
 collision_mask = 5
 script = ExtResource("10_atufe")
 game_path = "res://games/gameB/scenes/GameBScene.tscn"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PortalGameB" unique_id=149812572]
-position = Vector2(-14.630005, 0)
+[node name="Sprite2D" type="Sprite2D" parent="YSort/PortalGameB" unique_id=472803753]
+texture = ExtResource("10_ii4t6")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/PortalGameB" unique_id=149812572]
+position = Vector2(69.09998, 104.28571)
 shape = SubResource("CapsuleShape2D_tu6no")
 
-[node name="Sprite2D" type="Sprite2D" parent="PortalGameB" unique_id=472803753]
-texture = SubResource("AtlasTexture_tdd5b")
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1325601746]
 
-[connection signal="body_entered" from="PortalGameA" to="PortalGameA" method="_on_body_entered"]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=181018691]
+build_mode = 1
+polygon = PackedVector2Array(-103, -91, -63, -49, 223, -193, 256, -178, 320, -209, 352, -194, 385, -210, 481, -161, 453, -145, 480, -129, 451, -113, 481, -96, 419, -66, 448, -49, 418, -33, 448, -17, 386, 15, 447, 39, 479, 30, 491, 36, 513, 33, 512, 16, 512, 17, 540, -2, 511, -15, 540, -33, 512, -47, 539, -66, 511, -80, 540, -98, 513, -112, 640, -178, 800, -98, 771, -80, 831, -50, 802, -32, 832, -18, 775, 14, 800, 31, 771, 48, 801, 64, 773, 79, 799, 96, 766, 113, 673, 65, 642, 80, 596, 58, 578, 55, 529, 81, 482, 95, 448, 89, 419, 95, 447, 110, 418, 128, 447, 143, 418, 161, 449, 176, 459, 182, 478, 190, 507, 175, 481, 159, 575, 111, 640, 144, 611, 160, 639, 175, 624, 184, 683, 216, 716, 229, 767, 239, 711, 211, 704, 207, 832, 144, 865, 159, 892, 144, 863, 128, 923, 96, 896, 80, 989, 32, 960, 16, 1025, -19, 1057, -1, 1090, -26, 1131, -6, 1120, 27, 1118, 30, 1153, 15, 1184, 31, 1217, 14, 1281, 47, 1254, 62, 1313, 96, 1343, 78, 1376, 93, 1441, 63, 1471, 78, 1505, 64, 1569, 97, 1541, 113, 1760, 226, 1731, 240, 1791, 271, 1762, 289, 1792, 305, 1763, 320, 1823, 354, 1795, 366, 1824, 385, 1797, 398, 1857, 434, 1828, 446, 1889, 481, 1858, 495, 1891, 513, 1860, 528, 1887, 544, 1860, 560, 1889, 578, 1827, 609, 1858, 625, 1796, 658, 1825, 675, 1703, 737, 1726, 754, 1631, 802, 1598, 790, 1505, 835, 1470, 820, 1405, 849, 1376, 834, 1310, 867, 1281, 850, 1247, 866, 1215, 847, 1148, 882, 1019, 815, 984, 836, 768, 718, 797, 702, 735, 670, 764, 657, 736, 639, 766, 623, 736, 606, 767, 590, 736, 577, 767, 558, 703, 527, 733, 510, 701, 495, 735, 477, 703, 461, 799, 416, 768, 401, 795, 385, 769, 370, 800, 351, 770, 336, 797, 319, 672, 256, 643, 270, 672, 287, 643, 301, 672, 318, 644, 336, 673, 350, 641, 390, 641, 412, 607, 429, 577, 413, 575, 400, 549, 413, 513, 433, 484, 419, 447, 463, 441, 487, 450, 511, 415, 544, 406, 569, 480, 605, 473, 849, 352, 891, 192, 828, 152, 849, 67, 802, 71, 652, 156, 608, 133, 592, 262, 527, 289, 541, 352, 509, 354, 446, 385, 428, 383, 370, 288, 330, 288, 317, 323, 300, 318, 271, 415, 224, 400, 217, 385, 206, 319, 242, 287, 260, 256, 249, 222, 259, 160, 228, 99, 256, -61, 177, -23, 152, -30, 128, -36, 94, -64, 78, -33, 64, -34, 32, -64, 13, -6, -14, -63, -49, -124, 154, 1, 485, -10, 828, 480, 1057, 634, 1059, 1082, 962, 1711, 925, 1970, 615, 1892, 196, 1029, -249, 425, -251, 233, -248)
+
+[node name="GameATempCollision" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=802109155]
+build_mode = 1
+polygon = PackedVector2Array(1185, 579, 1184, 600, 1272, 645, 1291, 635, 1298, 587, 1332, 573, 1351, 604, 1363, 599, 1362, 582, 1338, 567, 1288, 586, 1276, 620)
+
+[node name="GameBtempCollision" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1193229345]
+build_mode = 1
+polygon = PackedVector2Array(104, 48, 104, 61, 122, 82, 139, 92, 171, 99, 201, 95, 208, 91, 234, 29, 263, 58, 275, 48, 284, 32, 284, 21, 261, 40, 233, 18, 200, 80)
+
+[connection signal="body_entered" from="YSort/PortalGameA" to="YSort/PortalGameA" method="_on_body_entered"]
