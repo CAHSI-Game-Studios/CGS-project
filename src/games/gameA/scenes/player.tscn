@@ -273,7 +273,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle_left",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -290,7 +290,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle_right",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -319,7 +319,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_down",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -348,7 +348,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_left",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -377,7 +377,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_right",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -406,7 +406,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_up",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x22x1"]
@@ -598,7 +598,7 @@ bg_color = Color(0.7135342, 0.59335655, 0.04908117, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hqcub"]
 bg_color = Color(0.751587, 0.026963688, 0.04558686, 1)
 
-[node name="Player" type="CharacterBody2D" unique_id=102526350]
+[node name="Player2" type="CharacterBody2D" unique_id=102526350]
 y_sort_enabled = true
 collision_mask = 12
 script = ExtResource("1_18y4s")
@@ -615,8 +615,7 @@ frame_progress = 1.0
 position = Vector2(0, -2)
 scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_bb0j3")
-animation = &"walk_up"
-frame_progress = 0.70027274
+animation = &"idle_left"
 
 [node name="bubble" type="AnimatedSprite2D" parent="." unique_id=1585781687]
 y_sort_enabled = true

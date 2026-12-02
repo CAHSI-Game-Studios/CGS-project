@@ -4,7 +4,8 @@ class_name GameAPlayer
 # ->> W,A,S,D FOR MOVEMENT J,K FOR DASH AND ATTACK <<-
 # ->> W,A,S,D FOR MOVEMENT J,K FOR DASH AND ATTACK <<-
 @export var player_projectile_scene: PackedScene
-
+var is_attacking: bool = false
+var is_heavy_attacking: bool = false
 # -------------------------
 # MOVEMENT
 # -------------------------
@@ -18,10 +19,10 @@ var facing_left = false
 # PLAYER STATS
 # -------------------------
 
-var health = 100
+var health = 200
 var stamina = 100
 
-var max_health = 100
+var max_health = 200
 var max_stamina = stamina
 
 var is_stamina_regen = false
@@ -292,17 +293,20 @@ func update_attack_area(direction):
 
 func attack(a):
 	if a=="k":
+		is_attacking=true
 		play_slash($attack_area)
 		$attack_area/attack_collision.disabled = false
 		await get_tree().create_timer(0.2, false).timeout
 		$attack_area/attack_collision.disabled = true
+		is_attacking=false
 	
 	elif a=="l":
+		is_heavy_attacking=true
 		play_slash($heavy_attack_area)
 		$heavy_attack_area/attack_collision.disabled = false
 		await get_tree().create_timer(0.2, false).timeout
 		$heavy_attack_area/attack_collision.disabled = true
-
+		is_heavy_attacking=false
 
 func play_slash(area):
 	# place the slash on the attack area, facing the attack direction
@@ -338,6 +342,7 @@ func regen_stamina(amount):
 
 
 func take_damage(dmg : int):
+
 	if is_blocking:
 		stamina -= dmg
 		stamina = max(stamina, 0)
@@ -362,6 +367,8 @@ func take_damage(dmg : int):
 # -------------------------
 
 func _on_attack_area_area_entered(area: Area2D) -> void:
+	if not is_attacking:
+		return
 	if area.get_parent() == null: return
 	var enemy := area.get_parent()
 	if enemy is GameAEnemy:
@@ -369,6 +376,8 @@ func _on_attack_area_area_entered(area: Area2D) -> void:
 		enemy.take_damage(base_damage, direction)
 		
 func _on_heavy_attack_area_area_entered(area: Area2D) -> void:
+	if not is_heavy_attacking:
+		return
 	if area.get_parent() == null: return
 	var enemy := area.get_parent()
 	if enemy is GameAEnemy:

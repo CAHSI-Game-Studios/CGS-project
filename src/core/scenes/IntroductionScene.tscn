@@ -69,7 +69,6 @@ stream = ExtResource("6_etkae")
 autoplay = true
 
 [node name="Fade-In" type="CanvasLayer" parent="." unique_id=521807215]
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Fade-In" unique_id=1171795312]
 anchors_preset = 15

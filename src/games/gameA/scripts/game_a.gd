@@ -175,6 +175,8 @@ func _restart_gameplay() -> void:
 func _resume_gameplay() -> void:
 	_running = true
 	process_mode = Node.PROCESS_MODE_INHERIT
+	$Player/Camera2D.make_current()
+	$Player/Camera2D.reset_smoothing()
 	if _pause_menu:
 		_pause_menu.set_process(true)
 		$DialogueLayer/PauseButton.disabled = false
