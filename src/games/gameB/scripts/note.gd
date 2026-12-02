@@ -1,21 +1,28 @@
 extends Node2D
 
+const LANE_TO_FRAME: Array[int] = [0, 2, 1, 3]
 
-#determines how fast it will move
+@onready var note_sprite: Sprite2D = $NoteArea/NoteSprite
+
 var velocity = 0
 var type = "s,d,j,k"
-#Sends a signal to indicate that note has despawned
+var lane_index := 0
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	_apply_frame()
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	position.x += velocity*delta
+	position.x += velocity * delta
 
+func set_note_data(new_lane_index: int, _new_key_letter: String, new_velocity: float) -> void:
+	velocity = new_velocity
+	lane_index = new_lane_index
+	if is_node_ready():  # in case it's called after add_child
+		_apply_frame()
 
-
-	
+func _apply_frame() -> void:
+	if note_sprite == null or lane_index < 0 or lane_index >= LANE_TO_FRAME.size():
+		return
+	var total_frames := note_sprite.hframes * note_sprite.vframes
+	if total_frames > 0:
+		note_sprite.frame = LANE_TO_FRAME[lane_index] % total_frames
