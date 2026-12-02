@@ -1,10 +1,9 @@
-[gd_resource type="Resource" script_class="Dialogue" format=3]
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://2o0tiiwctxto"]
 
 [ext_resource type="Script" uid="uid://pxo52x3jat8o" path="res://core/dialogue_system/dialogue.gd" id="1_dialogue"]
 
 [resource]
 script = ExtResource("1_dialogue")
 id = &"after_fight_05_silent_reaction"
-dialogue_type = 0
 speaker = "PLAYER"
 text = "…"

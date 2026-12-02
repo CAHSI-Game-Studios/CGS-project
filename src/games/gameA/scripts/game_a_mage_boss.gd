@@ -33,6 +33,24 @@ var arrow_spread: float = 45.0
 @export var orb_speed : float = 120.0
 @export var orb_damage : int = 20
 
+
+func update_animation() -> void:
+	if sprite == null:
+		return
+
+	if velocity.length() < 5.0:
+		play_animation("idle")
+		return
+
+	if velocity.x < 0:
+		play_animation("walk_left")
+	elif velocity.x > 0:
+		play_animation("walk_right")
+	elif velocity.y > 0:
+		play_animation("walk_front")
+	elif velocity.y < 0:
+		play_animation("walk_back")
+
 func _ready() -> void:
 	super()
 	add_attack(attack_triple_shot, 50, 400)
@@ -126,7 +144,7 @@ func attack_homing_orb()-> void:
 		return
 	
 	var orb : GameAProjectile = orb_scene.instantiate()
-	orb.direction = global_position.direction_to(player.global_position)
+	orb.direction = global_position.direction_to(target.global_position)
 	orb.speed = orb_speed
 	orb.damage = orb_damage
 	orb.target = player
@@ -140,3 +158,7 @@ func prepare_attack():
 	modulate = Color(1.0, 0.5, 0.5)
 	await wait(windup_time)
 	modulate = Color.WHITE
+
+func activate() -> void:
+	$BossUI.show()
+	process_mode = Node.PROCESS_MODE_INHERIT

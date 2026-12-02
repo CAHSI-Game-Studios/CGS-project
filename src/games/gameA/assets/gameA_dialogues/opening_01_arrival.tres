@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="Dialogue" format=3]
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://bx528lhiuncmn"]
 
 [ext_resource type="Script" uid="uid://pxo52x3jat8o" path="res://core/dialogue_system/dialogue.gd" id="1_dialogue"]
-[ext_resource type="Resource" path="res://games/gameA/assets/gameA_dialogues/opening_02_knight_armor.tres" id="2_next"]
+[ext_resource type="Resource" uid="uid://cd2hy77w6mjrh" path="res://games/gameA/assets/gameA_dialogues/opening_02_knight_armor.tres" id="2_next"]
 
 [resource]
 script = ExtResource("1_dialogue")
 id = &"opening_01_arrival"
-dialogue_type = 0
 speaker = "PLAYER"
 text = "Where am I…?"
 next_dialogue = ExtResource("2_next")

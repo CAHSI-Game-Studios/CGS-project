@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="Dialogue" format=3]
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://cd2hy77w6mjrh"]
 
 [ext_resource type="Script" uid="uid://pxo52x3jat8o" path="res://core/dialogue_system/dialogue.gd" id="1_dialogue"]
-[ext_resource type="Resource" path="res://games/gameA/assets/gameA_dialogues/opening_03_forest_path.tres" id="2_next"]
+[ext_resource type="Resource" uid="uid://brtp7mb4m0o5l" path="res://games/gameA/assets/gameA_dialogues/opening_03_forest_path.tres" id="2_next"]
 
 [resource]
 script = ExtResource("1_dialogue")
 id = &"opening_02_knight_armor"
-dialogue_type = 0
 speaker = "PLAYER"
 text = "Holy shield! What is going on?!"
 next_dialogue = ExtResource("2_next")

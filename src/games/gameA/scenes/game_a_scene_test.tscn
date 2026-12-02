@@ -1,20 +1,30 @@
 [gd_scene format=3 uid="uid://dei2aenducc6t"]
 
-[ext_resource type="PackedScene" uid="uid://4d7esgljfl3w" path="res://games/gameA/scenes/GameAScene.tscn" id="1_vymsj"]
+[ext_resource type="PackedScene" uid="uid://cjikp6rypqpvi" path="res://games/gameA/scenes/GameAScene.tscn" id="1_vymsj"]
 [ext_resource type="PackedScene" uid="uid://vvwtswnncswr" path="res://games/gameA/scenes/game_a_mage_boss.tscn" id="2_hbpco"]
 [ext_resource type="PackedScene" uid="uid://f3gretpawnsv" path="res://games/gameA/scenes/game_a_ally.tscn" id="3_f64rh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6q2fr"]
+size = Vector2(200.22217, 287.04068)
 
 [node name="GameASceneTest" unique_id=2141663944 instance=ExtResource("1_vymsj")]
 
 [node name="Player" parent="." index="0" unique_id=102526350]
-position = Vector2(3636, 926)
+position = Vector2(201, 1144)
 
-[node name="Mage" parent="Enemies" parent_id_path=PackedInt32Array(983519384) index="3" unique_id=1779614909 node_paths=PackedStringArray("player") instance=ExtResource("2_hbpco")]
-position = Vector2(3781, 798)
-player = NodePath("../../Player")
-health = 1000
+[node name="CollisionShape2D89" type="CollisionShape2D" parent="Enviroment/MapCollision" parent_id_path=PackedInt32Array(195528699) index="61" unique_id=1401450299]
+position = Vector2(4189, 822)
+shape = SubResource("RectangleShape2D_6q2fr")
 
-[node name="Ally" parent="Enemies" parent_id_path=PackedInt32Array(983519384) index="4" unique_id=1128105033 node_paths=PackedStringArray("player") instance=ExtResource("3_f64rh")]
+[node name="projectileEnemy" parent="Characters" parent_id_path=PackedInt32Array(1286155091) index="2" unique_id=1196949053]
+biome = 2
+
+[node name="Enemies#Ally" parent="Characters" parent_id_path=PackedInt32Array(1286155091) index="3" unique_id=1128105033 node_paths=PackedStringArray("player") instance=ExtResource("3_f64rh")]
 position = Vector2(3594, 1133)
 player = NodePath("../../Player")
 SPEED = 30.0
+
+[node name="Enemies#Mage" parent="Characters" parent_id_path=PackedInt32Array(1286155091) index="4" unique_id=1779614909 node_paths=PackedStringArray("player") instance=ExtResource("2_hbpco")]
+position = Vector2(3781, 798)
+player = NodePath("../../Player")
+health = 1000
