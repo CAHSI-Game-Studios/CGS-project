@@ -2,6 +2,7 @@
 # Author: nu-hazd, rev: Oct 23, 2026
 extends Control
 class_name DialogueSystem
+signal finished_dialogue
 ## Controls the presentation and progression of dialogue.
 ##
 ## Expected scene structure:
@@ -91,6 +92,7 @@ func close_system() -> void:
 	clear_system()
 	self.visible = false
 	set_process(false)
+	finished_dialogue.emit()
 
 
 ## Opens the dialogue interface.[br]

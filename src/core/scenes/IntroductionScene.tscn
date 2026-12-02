@@ -47,7 +47,7 @@ metadata/_edit_group_ = true
 shape = SubResource("RectangleShape2D_yf5fn")
 
 [node name="Timer" type="Timer" parent="." unique_id=1722564423]
-wait_time = 8.0
+wait_time = 4.0
 one_shot = true
 autostart = true
 
@@ -65,3 +65,4 @@ grow_vertical = 1
 [connection signal="transition_sequence" from="." to="." method="_on_transition_sequence"]
 [connection signal="body_entered" from="ArcadeMachine" to="." method="_on_area_2d_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="finished_dialogue" from="DialogueSystem" to="." method="_on_dialogue_system_finished_dialogue"]
