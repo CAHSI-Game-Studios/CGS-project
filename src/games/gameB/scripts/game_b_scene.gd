@@ -168,6 +168,7 @@ func change_to_end_scene(state):
 	current_scene.connect("exit_game_b", player_choose_exit)
 	current_scene.connect("continue_game_b", to_difficulty_select)
 	add_child(current_scene)
+	self.music = preload("res://core/music/arcade hub theme.wav")
 	
 func player_choose_exit():
 	request_exit()
@@ -190,3 +191,5 @@ func start_gameplay(selected_bpm: float) -> void:
 
 	current_scene.enemy_zone_entered.connect(enemy._on_hit_zone_area_entered)
 	enemy.reset()
+	
+	self.music = preload("res://core/music/game b minigame circus track.wav")
