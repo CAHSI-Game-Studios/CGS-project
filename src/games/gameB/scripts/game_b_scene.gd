@@ -76,7 +76,7 @@ func exit() -> void:
 	music_player.stop()
 	if remaining_rounds<=0:
 		Global.currency += 1
-	request_exit()
+	#request_exit()
 	
 	
 
